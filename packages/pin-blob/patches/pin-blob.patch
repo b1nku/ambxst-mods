@@ -1,0 +1,42 @@
+diff --git a/modules/services/GlobalShortcuts.qml b/modules/services/GlobalShortcuts.qml
+index 894ec7b9fc0bbb32c760b64c9417e97c0cfbc471..c2dc9b5144e407d731ed203bacca202fad3dfb8a 100644
+--- a/modules/services/GlobalShortcuts.qml
++++ b/modules/services/GlobalShortcuts.qml
+@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import qs.modules.globals
++import qs.modules.pinblob
+ import qs.modules.services
+ import qs.config
+ 
+@@ -62,6 +63,7 @@ QtObject {
+                     toggleSimpleModule("overview");
+                 }
+                 break;
++            case "pin-blob": PinBlobState.toggle(); break;
+             case "powermenu": toggleSimpleModule("powermenu"); break;
+             case "tools": toggleSimpleModule("tools"); break;
+             case "config": toggleSettings(); break;
+diff --git a/shell.qml b/shell.qml
+index 16826c1c4e72eb8f625deba463fb2fd0c8319ed5..182aa2b2b7e5bd0d69fd6fb51b60b0ded041854f 100644
+--- a/shell.qml
++++ b/shell.qml
+@@ -25,6 +25,7 @@ import qs.modules.globals
+ import qs.modules.shell
+ import qs.config
+ import qs.modules.shell.osd
++import qs.modules.pinblob
+ import "modules/tools"
+ 
+ ShellRoot {
+@@ -191,6 +192,9 @@ ShellRoot {
+         }
+     }
+ 
++    // Pin floating windows from their border (ambxst run pin-blob)
++    PinBlobOverlay {}
++
+     // Screenshot preview overlay
+     Variants {
+         model: Quickshell.screens

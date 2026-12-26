@@ -1,0 +1,116 @@
+diff --git a/modules/services/Brightness.qml b/modules/services/Brightness.qml
+index 9f01e78b..7cb76d27 100644
+--- a/modules/services/Brightness.qml
++++ b/modules/services/Brightness.qml
+@@ -52,6 +52,35 @@ Singleton {
+         return lower.includes("edp") || lower.includes("lvds") || lower.includes("dsi");
+     }
+ 
++    // Picks the backlight device that drives a given internal screen, so
++    // brightnessctl doesn't fall back to whichever device it lists first.
++    // Hybrid-GPU laptops often expose a second, dead backlight (e.g.
++    // `nvidia_0` next to `intel_backlight`), and that one tends to sort
++    // first. Order of preference:
++    //   1. a backlight whose parent is this screen's DRM connector
++    //      (the kernel's own link between panel and backlight),
++    //   2. any backlight attached to a DRM connector,
++    //   3. firmware > platform > raw, the usual sysfs ranking.
++    // Prints nothing if there is no backlight at all.
++    readonly property string backlightResolver: `
++        screen="$1"; best=""; best_rank=9
++        for path in /sys/class/backlight/*; do
++            [ -e "$path" ] || continue
++            name="\${path##*/}"
++            parent=$(readlink -f "$path/device" 2>/dev/null)
++            case "$parent" in
++                */card[0-9]*-"$screen") echo "$name"; exit 0 ;;
++                */drm/card[0-9]*-*) rank=1 ;;
++                *) case "$(cat "$path/type" 2>/dev/null)" in
++                       firmware) rank=2 ;;
++                       platform) rank=3 ;;
++                       *) rank=4 ;;
++                   esac ;;
++            esac
++            if [ "$rank" -lt "$best_rank" ]; then best="$name"; best_rank=$rank; fi
++        done
++        echo "$best"`
++
+     function getMonitorForScreen(screen: ShellScreen): var {
+         return monitors.find(m => m.screen === screen);
+     }
+@@ -194,6 +223,35 @@ Singleton {
+         property real brightness
+         property bool ready: false
+ 
++        // Backlight device for this screen (see root.backlightResolver).
++        // Empty means "let brightnessctl choose", the previous behaviour.
++        property string backlightDevice: ""
++        property bool backlightResolved: !useBrightnessctl
++
++        function brightnessctlArgs(): var {
++            return monitor.backlightDevice ? ["-d", monitor.backlightDevice] : [];
++        }
++
++        function brightnessctlReadCommand(): var {
++            const dev = monitor.backlightDevice ? ` -d '${monitor.backlightDevice}'` : "";
++            return ["sh", "-c", `echo "a b c $(brightnessctl${dev} g) $(brightnessctl${dev} m)"`];
++        }
++
++        readonly property Process resolveProc: Process {
++            command: ["sh", "-c", root.backlightResolver, "sh", monitor.screen ? monitor.screen.name : ""]
++            stdout: SplitParser {
++                onRead: data => {
++                    const name = data.trim();
++                    if (name)
++                        monitor.backlightDevice = name;
++                }
++            }
++            onExited: {
++                monitor.backlightResolved = true;
++                monitor.initialize();
++            }
++        }
++
+         // Echo-skip state: record user-originated writes so silentRefresh()
+         // (triggered by `ambxst brightness -r`) can ignore a hardware read
+         // that races with an in-flight debounced write, instead of clobbering
+@@ -233,8 +291,15 @@ Singleton {
+                 return;
+             if (isDdc && !busNum)
+                 return;
++            if (useBrightnessctl && !monitor.backlightResolved) {
++                // Resolve the device first; resolveProc calls initialize()
++                // again when it is done.
++                if (!monitor.resolveProc.running)
++                    monitor.resolveProc.running = true;
++                return;
++            }
+             monitor.readContext = "init";
+-            initProc.command = isDdc ? ["ddcutil", "-b", busNum, "getvcp", "10"] : ["sh", "-c", `echo "a b c $(brightnessctl g) $(brightnessctl m)"`];
++            initProc.command = isDdc ? ["ddcutil", "-b", busNum, "getvcp", "10"] : monitor.brightnessctlReadCommand();
+             initProc.running = true;
+         }
+ 
+@@ -249,9 +314,11 @@ Singleton {
+                 return;
+             if (monitor.silentRefreshInFlight)
+                 return;
++            if (useBrightnessctl && !monitor.backlightResolved)
++                return;
+             monitor.silentRefreshInFlight = true;
+             monitor.readContext = "refresh";
+-            initProc.command = isDdc ? ["ddcutil", "-b", busNum, "getvcp", "10"] : ["sh", "-c", `echo "a b c $(brightnessctl g) $(brightnessctl m)"`];
++            initProc.command = isDdc ? ["ddcutil", "-b", busNum, "getvcp", "10"] : monitor.brightnessctlReadCommand();
+             initProc.running = true;
+         }
+ 
+@@ -341,7 +408,9 @@ Singleton {
+             monitor.lastUserWriteAt = Date.now();
+             monitor.lastUserWriteValue = monitor.brightness;
+             const rounded = Math.round(monitor.brightness * monitor.rawMaxBrightness);
+             setProc.command = isDdc ? ["ddcutil", "-b", busNum, "setvcp", "10", rounded] : ["brightnessctl", "--class", "backlight", "s", rounded, "--quiet"];
++            if (!isDdc)
++                setProc.command = ["brightnessctl", "--class", "backlight"].concat(monitor.brightnessctlArgs(), ["s", rounded, "--quiet"]);
+             setProc.startDetached();
+         }
+ 

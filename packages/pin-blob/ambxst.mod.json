@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.pin-blob",
+  "name": "Pin blob",
+  "version": "1.0.0",
+  "description": "Pin floating windows from their border. Run pin mode, move the pointer near a floating window and a blob swells out of its edge and follows you around the outline. Click to pin or unpin. Hyprland only.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [
+    "hyprctl"
+  ],
+  "permissions": [
+    "Reads window positions, monitors and corner rounding through hyprctl while pin mode is on",
+    "Pins and unpins the window you click",
+    "Takes mouse and keyboard input while pin mode is on"
+  ],
+  "localization": {
+    "mode": "single",
+    "defaultLanguage": "en"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/FloatingWindows.qml",
+      "target": "modules/pinblob/FloatingWindows.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/PinBlob.qml",
+      "target": "modules/pinblob/PinBlob.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/PinBlobCanvas.qml",
+      "target": "modules/pinblob/PinBlobCanvas.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/PinBlobOverlay.qml",
+      "target": "modules/pinblob/PinBlobOverlay.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/PinBlobPanel.qml",
+      "target": "modules/pinblob/PinBlobPanel.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/PinBlobState.qml",
+      "target": "modules/pinblob/PinBlobState.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/geometry.js",
+      "target": "modules/pinblob/geometry.js"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/pinblob/pin_blob.frag.qsb",
+      "target": "modules/pinblob/pin_blob.frag.qsb"
+    },
+    {
+      "type": "patch",
+      "source": "patches/pin-blob.patch"
+    }
+  ]
+}

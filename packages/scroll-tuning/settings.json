@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/settings.schema.json",
+  "version": 1,
+  "fields": [
+    {
+      "key": "touchpadSensitivity",
+      "label": "Touchpad sensitivity (%)",
+      "description": "How far a touchpad swipe moves sliders and dials, compared with a mouse-wheel click. Lower is slower.",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 400,
+      "restartRequired": false
+    },
+    {
+      "key": "mouseSensitivity",
+      "label": "Mouse wheel sensitivity (%)",
+      "description": "Step size per mouse-wheel click. 100 is Ambxst's normal step.",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 400,
+      "restartRequired": false
+    },
+    {
+      "key": "followFingers",
+      "label": "Follow fingers with natural scrolling",
+      "description": "With natural scrolling on, swiping up raises the value instead of lowering it.",
+      "type": "boolean",
+      "default": true,
+      "restartRequired": false
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse direction",
+      "description": "Flip the scroll direction on sliders and dials for every device.",
+      "type": "boolean",
+      "default": false,
+      "restartRequired": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.oled-pixel-shift",
+  "name": "OLED pixel shift",
+  "version": "1.0.0",
+  "description": "Protects OLED panels from burn-in by slowly walking the shell's static chrome (screen frame, bar, notch, dock and pinned sidebar) around a small square, one physical pixel every few minutes. Moves are pixel-aligned at fractional scales so text stays sharp, the uncovered screen edge is filled in the frame's colour so the frame never shows a gap, and shifting pauses while a fullscreen window is up. Position follows the wall clock, so reloads and suspend never reset it to the centre. Radius, interval and an on/off switch are in the mod's settings.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.3.0 <2.0.0",
+    "testedBaseCommits": [
+      "d6a3b7207bdc9591d545ee6cac785446279a5a72"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [],
+  "permissions": [
+    "Applies a small translation (a few physical pixels) to the frame, bar, dock, notch and assistant sidebar layers",
+    "Reads its own mod settings through ModsService"
+  ],
+  "settings": {
+    "schema": "settings.json"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/services/PixelShift.qml",
+      "target": "modules/services/PixelShift.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/frame/PixelShiftEdgeFill.qml",
+      "target": "modules/frame/PixelShiftEdgeFill.qml"
+    },
+    {
+      "type": "patch",
+      "source": "patches/pixel-shift.patch"
+    }
+  ]
+}

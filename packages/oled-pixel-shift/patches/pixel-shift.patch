@@ -1,0 +1,71 @@
+diff --git a/modules/shell/UnifiedShellPanel.qml b/modules/shell/UnifiedShellPanel.qml
+index 028c2dce..92f99a87 100644
+--- a/modules/shell/UnifiedShellPanel.qml
++++ b/modules/shell/UnifiedShellPanel.qml
+@@ -120,6 +120,17 @@ PanelWindow {
+     readonly property bool keepBarBorder: Config.bar.keepBarBorder ?? false
+     readonly property bool containBar: Config.bar.containBar && (Config.bar.frameEnabled ?? false)
+ 
++    // oled-pixel-shift: one transform shared by every chrome layer. The offset
++    // is whole physical pixels, divided by the window's scale, so text stays
++    // sharp at fractional scales. Paused while a fullscreen window is up.
++    readonly property real pixelShiftDpr: unifiedPanel.devicePixelRatio > 0 ? unifiedPanel.devicePixelRatio : 1
++    readonly property real pixelShiftX: unifiedPanel.hasFullscreenWindow ? 0 : PixelShift.offset.x / unifiedPanel.pixelShiftDpr
++    readonly property real pixelShiftY: unifiedPanel.hasFullscreenWindow ? 0 : PixelShift.offset.y / unifiedPanel.pixelShiftDpr
++    readonly property Translate pixelShiftTransform: Translate {
++        x: unifiedPanel.pixelShiftX
++        y: unifiedPanel.pixelShiftY
++    }
++
+     Component.onCompleted: {
+         Visibilities.registerBarPanel(screen.name, unifiedPanel);
+         Visibilities.registerNotchPanel(screen.name, unifiedPanel);
+@@ -211,14 +222,24 @@ PanelWindow {
+ 
+         ScreenFrameContent {
+             id: frameContent
++            transform: unifiedPanel.pixelShiftTransform // oled-pixel-shift
+             anchors.fill: parent
+             targetScreen: unifiedPanel.targetScreen
+             hasFullscreenWindow: unifiedPanel.hasFullscreenWindow
+             z: 1
+         }
+ 
++        // oled-pixel-shift: fills the screen edge the shifted frame uncovers.
++        PixelShiftEdgeFill {
++            anchors.fill: parent
++            shiftX: unifiedPanel.pixelShiftX
++            shiftY: unifiedPanel.pixelShiftY
++            z: 1
++        }
++
+         BarContent {
+             id: barContent
++            transform: unifiedPanel.pixelShiftTransform // oled-pixel-shift
+             anchors.fill: parent
+             screen: unifiedPanel.targetScreen
+             z: 2
+@@ -227,6 +248,7 @@ PanelWindow {
+ 
+         DockContent {
+             id: dockContent
++            transform: unifiedPanel.pixelShiftTransform // oled-pixel-shift
+             unifiedEffectActive: unifiedPanel.unifiedEffectActive
+             anchors.fill: parent
+             screen: unifiedPanel.targetScreen
+@@ -236,6 +258,7 @@ PanelWindow {
+ 
+         NotchContent {
+             id: notchContent
++            transform: unifiedPanel.pixelShiftTransform // oled-pixel-shift
+             unifiedEffectActive: unifiedPanel.unifiedEffectActive
+             anchors.fill: parent
+             screen: unifiedPanel.targetScreen
+@@ -244,6 +267,7 @@ PanelWindow {
+ 
+         AssistantSidebar {
+             id: assistantSidebar
++            transform: unifiedPanel.pixelShiftTransform // oled-pixel-shift
+             targetScreen: unifiedPanel.targetScreen
+             z: 1
+             

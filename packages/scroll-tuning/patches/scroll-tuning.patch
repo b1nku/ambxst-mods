@@ -1,0 +1,150 @@
+diff --git a/modules/bar/ControlSliderRow.qml b/modules/bar/ControlSliderRow.qml
+index f157e401..fb2d0021 100644
+--- a/modules/bar/ControlSliderRow.qml
++++ b/modules/bar/ControlSliderRow.qml
+@@ -3,6 +3,7 @@ import QtQuick
+ import QtQuick.Layouts
+ import qs.modules.theme
+ import qs.modules.components
++import qs.modules.services
+ import qs.config
+ 
+ // A horizontal slider row with icon for use in popup controls
+@@ -222,12 +223,10 @@ Item {
+                 }
+ 
+                 onWheel: wheel => {
+-                    const step = 0.05;
+-                    if (wheel.angleDelta.y > 0) {
+-                        root.sliderValue = Math.min(1, root.sliderValue + step);
+-                    } else {
+-                        root.sliderValue = Math.max(0, root.sliderValue - step);
+-                    }
++                    const next = ScrollTuning.apply(root.sliderValue, 0.05, wheel, 0, 1);
++                    if (next === root.sliderValue)
++                        return;
++                    root.sliderValue = next;
+                     root.valueChanged(root.sliderValue);
+                 }
+             }
+diff --git a/modules/bar/MicSlider.qml b/modules/bar/MicSlider.qml
+index 092ae532..47bd65ca 100644
+--- a/modules/bar/MicSlider.qml
++++ b/modules/bar/MicSlider.qml
+@@ -85,11 +85,7 @@ Item {
+             }
+             onWheel: wheel => {
+                 if (root.isExpanded) {
+-                    if (wheel.angleDelta.y > 0) {
+-                        micSlider.value = Math.min(1, micSlider.value + 0.1);
+-                    } else {
+-                        micSlider.value = Math.max(0, micSlider.value - 0.1);
+-                    }
++                    micSlider.value = ScrollTuning.apply(micSlider.value, 0.1, wheel, 0, 1);
+                 }
+             }
+         }
+diff --git a/modules/bar/VolumeSlider.qml b/modules/bar/VolumeSlider.qml
+index e7e52a82..9ede1e6e 100644
+--- a/modules/bar/VolumeSlider.qml
++++ b/modules/bar/VolumeSlider.qml
+@@ -87,11 +87,7 @@ Item {
+             }
+             onWheel: wheel => {
+                 if (root.isExpanded) {
+-                    if (wheel.angleDelta.y > 0) {
+-                        volumeSlider.value = Math.min(1, volumeSlider.value + 0.1);
+-                    } else {
+-                        volumeSlider.value = Math.max(0, volumeSlider.value - 0.1);
+-                    }
++                    volumeSlider.value = ScrollTuning.apply(volumeSlider.value, 0.1, wheel, 0, 1);
+                 }
+             }
+         }
+diff --git a/modules/components/CircularControl.qml b/modules/components/CircularControl.qml
+index 94d1830e..b39f1f32 100644
+--- a/modules/components/CircularControl.qml
++++ b/modules/components/CircularControl.qml
+@@ -1,6 +1,7 @@
+ import QtQuick
+ import QtQuick.Layouts
+ import qs.modules.theme
++import qs.modules.services
+ import qs.config
+ 
+ StyledRect {
+@@ -85,13 +86,9 @@ StyledRect {
+         }
+ 
+         onWheel: wheel => {
+-            if (wheel.angleDelta.y > 0) {
+-                let newValue = Math.round(Math.min(1, root.value + 0.1) * 100) / 100;
++            const newValue = Math.round(ScrollTuning.apply(root.value, 0.1, wheel, 0, 1) * 100) / 100;
++            if (newValue !== root.value)
+                 root.controlValueChanged(newValue);
+-            } else {
+-                let newValue = Math.round(Math.max(0, root.value - 0.1) * 100) / 100;
+-                root.controlValueChanged(newValue);
+-            }
+         }
+     }
+ 
+diff --git a/modules/components/StyledSlider.qml b/modules/components/StyledSlider.qml
+index bc924427..9d344f5e 100644
+--- a/modules/components/StyledSlider.qml
++++ b/modules/components/StyledSlider.qml
+@@ -4,6 +4,7 @@ import QtQuick.Controls
+ import QtQuick.Layouts
+ import qs.config
+ import qs.modules.theme
++import qs.modules.services
+ import qs.modules.components
+ 
+ Item {
+@@ -53,6 +54,8 @@ Item {
+ 
+     // Step and snap properties
+     property real stepSize: 0  // 0 means no stepping
++    // Touchpad travel that hasn't added up to a whole step yet (stepped sliders).
++    property real wheelRemainder: 0
+     property string snapMode: "none"  // "none", "always", "release"
+ 
+     // Helper function to apply step snapping
+@@ -418,11 +421,16 @@ Item {
+ 
+         onWheel: wheel => {
+             if (root.scroll) {
+-                const scrollStep = root.stepSize > 0 ? root.stepSize : 0.1;
+-                if (wheel.angleDelta.y > 0) {
+-                    root.value = root.applyStep(Math.min(1, root.value + scrollStep));
++                if (root.stepSize > 0) {
++                    // Stepped: collect fractional notches into whole steps.
++                    root.wheelRemainder += ScrollTuning.notches(wheel);
++                    const steps = Math.trunc(root.wheelRemainder);
++                    if (steps !== 0) {
++                        root.wheelRemainder -= steps;
++                        root.value = root.applyStep(Math.max(0, Math.min(1, root.value + steps * root.stepSize)));
++                    }
+                 } else {
+-                    root.value = root.applyStep(Math.max(0, root.value - scrollStep));
++                    root.value = ScrollTuning.apply(root.value, 0.1, wheel, 0, 1);
+                 }
+             } else {
+                 wheel.accepted = false;
+diff --git a/modules/widgets/dashboard/widgets/WidgetsTab.qml b/modules/widgets/dashboard/widgets/WidgetsTab.qml
+index 18082e7d..4ed04339 100644
+--- a/modules/widgets/dashboard/widgets/WidgetsTab.qml
++++ b/modules/widgets/dashboard/widgets/WidgetsTab.qml
+@@ -192,11 +192,7 @@ Rectangle {
+                                 }
+                             }
+                             onWheel: wheel => {
+-                                if (wheel.angleDelta.y > 0) {
+-                                    brightnessSlider.value = Math.min(1, brightnessSlider.value + 0.1);
+-                                } else {
+-                                    brightnessSlider.value = Math.max(0, brightnessSlider.value - 0.1);
+-                                }
++                                brightnessSlider.value = ScrollTuning.apply(brightnessSlider.value, 0.1, wheel, 0, 1);
+                             }
+                         }
+ 

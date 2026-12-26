@@ -1,0 +1,82 @@
+diff --git a/modules/services/GlobalShortcuts.qml b/modules/services/GlobalShortcuts.qml
+index 894ec7b9fc0bbb32c760b64c9417e97c0cfbc471..778c9c32e9457dd08447157a594618db32d10f6c 100644
+--- a/modules/services/GlobalShortcuts.qml
++++ b/modules/services/GlobalShortcuts.qml
+@@ -5,6 +5,7 @@ import QtQuick
+ import qs.modules.globals
+ import qs.modules.services
+ import qs.config
++import qs.modules.windowrules
+ 
+ import Quickshell.Io
+ 
+@@ -79,6 +80,7 @@ QtObject {
+                 Screenshot.captureMode = "lens";
+                 GlobalStates.screenshotToolVisible = true;
+                 break;
++            case "window-rules": WindowRules.toggle(); break;
+             case "lockscreen": GlobalStates.lockscreenVisible = true; break;
+             
+             // Media
+diff --git a/modules/widgets/dashboard/controls/SettingsIndex.qml b/modules/widgets/dashboard/controls/SettingsIndex.qml
+index 3fac43fc2662e9b34f629350460088aa7b229d66..56a2f12f3ca5a63e6b8d9b92139849d536a39cde 100644
+--- a/modules/widgets/dashboard/controls/SettingsIndex.qml
++++ b/modules/widgets/dashboard/controls/SettingsIndex.qml
+@@ -18,6 +18,7 @@ QtObject {
+ 
+     readonly property var staticItems: [
+         // --- Mods ---
++        { label: "Window rules", keywords: "floating size position workspace pin remember", section: 11, subSection: "", subLabel: "", icon: Icons.windowScreenshot, isIcon: true },
+         { label: I18n.t("mods.title"), keywords: I18n.t("mods.search_keywords"), section: 10, subSection: "", subLabel: "", icon: Icons.puzzlePiece, isIcon: true },
+         { label: I18n.t("mods.install_mod"), keywords: "add local directory archive git repository source", section: 10, subSection: "", subLabel: I18n.t("mods.title"), icon: Icons.puzzlePiece, isIcon: true },
+         { label: I18n.t("mods.rollback"), keywords: "restore recover previous failed", section: 10, subSection: "", subLabel: I18n.t("mods.title"), icon: Icons.arrowCounterClockwise, isIcon: true },
+diff --git a/modules/widgets/dashboard/controls/SettingsTab.qml b/modules/widgets/dashboard/controls/SettingsTab.qml
+index 57b1660118f6927b6cc82b456b0dbdd5a971b103..8842d52550b00bcc2525433bafcdf5267f9bb0ac 100644
+--- a/modules/widgets/dashboard/controls/SettingsTab.qml
++++ b/modules/widgets/dashboard/controls/SettingsTab.qml
+@@ -260,6 +260,12 @@ Rectangle {
+             section: 8,
+             isIcon: true
+         },
++        {
++            icon: Icons.windowScreenshot,
++            label: "Window rules",
++            section: 11,
++            isIcon: true
++        },
+         {
+             icon: Icons.puzzlePiece,
+             label: I18n.t("mods.title"),
+@@ -604,6 +610,10 @@ Rectangle {
+                     component: "CompositorPanel.qml",
+                     section: 8
+                 },
++                {
++                    component: "../../../windowrules/WindowRulesPanel.qml",
++                    section: 11
++                },
+                 {
+                     component: "ShellPanel.qml",
+                     section: 9
+diff --git a/shell.qml b/shell.qml
+index 16826c1c4e72eb8f625deba463fb2fd0c8319ed5..01272d5259f6e45e050fa8db5f6eb35edd59c586 100644
+--- a/shell.qml
++++ b/shell.qml
+@@ -19,6 +19,7 @@ import qs.modules.corners
+ import qs.modules.frame
+ import qs.modules.components
+ import qs.modules.desktop
++import qs.modules.windowrules
+ import qs.modules.lockscreen
+ import qs.modules.dock
+ import qs.modules.globals
+@@ -177,6 +178,9 @@ ShellRoot {
+         id: compositorConfig
+     }
+ 
++    // Pick a window and save a rule for it (ambxst run window-rules)
++    RulePicker {}
++
+     // Screenshot tool
+     Variants {
+         model: Quickshell.screens

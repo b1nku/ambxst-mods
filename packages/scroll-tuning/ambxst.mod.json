@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.scroll-tuning",
+  "name": "Scroll tuning",
+  "version": "1.0.1",
+  "description": "Makes touchpad scrolling on volume, microphone and brightness sliders and dials usable. Stock Ambxst moves a full step for every scroll event, and a touchpad sends dozens per swipe, so a short swipe jumps to 0 or 100%. This mod scales scrolling by how far you actually swiped, adds separate touchpad and mouse sensitivity settings, and undoes natural scrolling on sliders so swiping up always raises the value.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [],
+  "permissions": [
+    "Changes how scroll events move sliders and dials in the bar and dashboard",
+    "Reads its own mod settings through ModsService"
+  ],
+  "settings": {
+    "schema": "settings.json"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/services/ScrollTuning.qml",
+      "target": "modules/services/ScrollTuning.qml"
+    },
+    {
+      "type": "patch",
+      "source": "patches/scroll-tuning.patch"
+    }
+  ]
+}

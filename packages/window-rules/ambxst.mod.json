@@ -1,0 +1,91 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.window-rules",
+  "name": "Window rules",
+  "version": "1.0.1",
+  "description": "Click a floating window and save how it opens next time: size, position, workspace or pinned. Titles with changing counts are matched automatically. Rules are managed in their own Settings section. Hyprland with a Lua config only.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [
+    "hyprctl"
+  ],
+  "permissions": [
+    "Reads window titles, positions and workspaces through hyprctl while picking",
+    "Writes window-rules.json and window-rules.lua in ~/.config/ambxst",
+    "Loads the saved rules into Hyprland",
+    "Takes mouse and keyboard input while picking"
+  ],
+  "localization": {
+    "mode": "single",
+    "defaultLanguage": "en"
+  },
+  "settingsMenu": {
+    "section": 11
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RuleCheck.qml",
+      "target": "modules/windowrules/RuleCheck.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RuleEditor.qml",
+      "target": "modules/windowrules/RuleEditor.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RuleField.qml",
+      "target": "modules/windowrules/RuleField.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RulePicker.qml",
+      "target": "modules/windowrules/RulePicker.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RulePickerPanel.qml",
+      "target": "modules/windowrules/RulePickerPanel.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/RuleWindows.qml",
+      "target": "modules/windowrules/RuleWindows.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/WindowRules.qml",
+      "target": "modules/windowrules/WindowRules.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/WindowRulesPanel.qml",
+      "target": "modules/windowrules/WindowRulesPanel.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/engine.js",
+      "target": "modules/windowrules/engine.js"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/windowrules/rules.js",
+      "target": "modules/windowrules/rules.js"
+    },
+    {
+      "type": "patch",
+      "source": "patches/window-rules.patch"
+    }
+  ]
+}

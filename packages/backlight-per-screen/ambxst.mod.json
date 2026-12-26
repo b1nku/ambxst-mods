@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.backlight-per-screen",
+  "name": "Backlight per screen",
+  "version": "1.0.1",
+  "description": "Makes the brightness slider, OSD and brightness keys control the backlight that actually drives your laptop panel. On hybrid-GPU laptops brightnessctl often picks a dead second backlight (such as nvidia_0 next to intel_backlight), so brightness changes do nothing. This mod picks each internal screen's own backlight through the kernel's link between DRM connector and backlight, falling back to the usual firmware > platform > raw ranking. A stopgap until the fix is merged upstream.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [],
+  "permissions": [
+    "Reads /sys/class/backlight to find the backlight device for each internal screen",
+    "Passes that device to brightnessctl with -d"
+  ],
+  "operations": [
+    {
+      "type": "patch",
+      "source": "patches/backlight-per-screen.patch"
+    }
+  ]
+}
