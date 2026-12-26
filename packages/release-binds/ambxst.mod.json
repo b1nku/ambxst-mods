@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.release-binds",
+  "name": "Release shortcuts",
+  "version": "0.1.0",
+  "description": "Adds a \"Run when the key is released\" option to Run Command in Ambxst's shortcut settings. Together with a normal press action, this lets a shortcut do something only while a key is held.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [],
+  "permissions": [
+    "Saves release shortcuts through Ambxst's own shortcut settings"
+  ],
+  "localization": {
+    "mode": "single",
+    "defaultLanguage": "en"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/releasebinds/ReleaseToggle.qml",
+      "target": "modules/releasebinds/ReleaseToggle.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/releasebinds/release.js",
+      "target": "modules/releasebinds/release.js"
+    },
+    {
+      "type": "patch",
+      "source": "patches/release-binds.patch"
+    }
+  ]
+}

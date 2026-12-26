@@ -1,0 +1,58 @@
+diff --git a/config/KeybindActions.js b/config/KeybindActions.js
+index 20a100e63d84999f82b14cccd157c25d78063a4a..adb66ef904f6eff636f037231c15897eb3bb12ee 100644
+--- a/config/KeybindActions.js
++++ b/config/KeybindActions.js
+@@ -211,6 +211,8 @@ function resolveAction(action) {
+ 
+ function describeAction(action) {
+     if (!action) return "";
++    if (action.id === "legacy.dispatcher" && action.args && action.args.dispatcher === "exec" && action.args.flags === "r")
++        return "Run Command on release · " + (action.args.argument || "");
+     const entry = getActionById(action.id);
+     if (!entry) return "";
+     if (entry.id === "legacy.dispatcher") {
+diff --git a/modules/widgets/dashboard/controls/BindsPanel.qml b/modules/widgets/dashboard/controls/BindsPanel.qml
+index a53e35821d9f8480b82a6a17011a963e624fedc1..51ce6a2afc90f97801b4271e86bc1496fbf7cdcd 100644
+--- a/modules/widgets/dashboard/controls/BindsPanel.qml
++++ b/modules/widgets/dashboard/controls/BindsPanel.qml
+@@ -7,8 +7,10 @@ import Quickshell.Io
+ import qs.modules.theme
+ import qs.modules.components
+ import qs.modules.services
++import qs.modules.releasebinds
+ import qs.config
+ import "../../../../config/KeybindActions.js" as KeybindActions
++import "../../../releasebinds/release.js" as ReleaseBinds
+ 
+ Item {
+     id: root
+@@ -285,6 +287,8 @@ Item {
+             }
+         }
+ 
++        root.editActions = root.editActions.map(ReleaseBinds.toEditor);
++
+         // Reset pager positions
+         root.currentKeyPage = 0;
+         root.currentActionPage = 0;
+@@ -328,6 +332,7 @@ Item {
+     }
+ 
+     function saveEdit() {
++        root.editActions = root.editActions.map(ReleaseBinds.toStored);
+         if (root.isEditingAmbxst) {
+             // Save ambxst bind (still uses old format internally)
+             const path = root.editingBind.path.split(".");
+@@ -1687,6 +1692,12 @@ Item {
+                                 }
+                             }
+ 
++                            ReleaseToggle {
++                                visible: root.editActionId === "command.run"
++                                checked: root.editActionArgs.onRelease === true
++                                onToggled: checked => root.updateCurrentActionArg("onRelease", checked)
++                            }
++
+                             // =====================
+                             // LAYOUT SELECTOR (for AxctlService)
+                             // =====================

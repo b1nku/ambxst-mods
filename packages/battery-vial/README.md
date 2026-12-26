@@ -9,8 +9,15 @@ takes your theme's main colour, or the error colour when the battery is low.
 
 ## Keybind
 
-The key has to be held, so it needs one line for press and one for release. In
-`hyprland.lua`:
+The key has to be held, so it needs one command for the press and one for the
+release. Use one of these, not both.
+
+**In Ambxst's settings**, with the [release shortcuts](../release-binds) mod: add
+a shortcut with two Run Command actions, `ambxst run battery-vial` and
+`ambxst run battery-vial-release`, and tick "Run when the key is released" for
+the second.
+
+**Or in `hyprland.lua`**:
 
 ```lua
 hl.bind("SUPER + B", hl.dsp.exec_cmd("ambxst run battery-vial"))
