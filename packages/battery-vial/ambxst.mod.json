@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "b1nku.battery-vial",
   "name": "Battery vial",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A lightning-shaped vial that fills with your battery level. Hold a key and move the pointer to the middle of the right screen edge: the edge swells out and the vial slides into view, tinted to your theme.",
   "license": "AGPL-3.0-only",
   "author": "b1nku",
@@ -16,10 +16,13 @@
   },
   "dependencies": [],
   "conflicts": [],
-  "commands": [],
+  "commands": [
+    "hyprctl"
+  ],
   "permissions": [
     "Reads the battery level from Ambxst",
-    "Takes mouse input at the right screen edge while its key is held"
+    "Takes mouse input at the right screen edge while its key is held",
+    "Checks through hyprctl which keys are held, only while the vial is showing"
   ],
   "localization": {
     "mode": "single",
@@ -50,6 +53,11 @@
       "type": "overlay",
       "source": "payload/modules/batteryvial/vial.frag.qsb",
       "target": "modules/batteryvial/vial.frag.qsb"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/watch_keys.lua",
+      "target": "modules/batteryvial/watch_keys.lua"
     },
     {
       "type": "overlay",
