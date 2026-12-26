@@ -13,6 +13,8 @@ mod manager. Each folder under `packages/` is one installable mod.
 | [scroll-tuning](packages/scroll-tuning) | Makes touchpad scrolling on volume, microphone and brightness controls usable, with separate touchpad and mouse sensitivity | Ambxst 1.4+ |
 | [backlight-per-screen](packages/backlight-per-screen) | Brightness controls the real laptop panel on hybrid-GPU laptops with two backlights | Ambxst 1.4+ |
 
+![Pin blob demo](packages/pin-blob/media/demo.gif)
+
 ## Installing
 
 Paste a mod's link into **Settings > Mods** and press **Install**:

@@ -123,7 +123,7 @@ ColumnLayout {
         onToggled: checked => {
             if (checked)
                 root.titleBefore = root.draft.title;
-            root.set({ title: checked ? "*" : root.titleBefore || (root.target ? Rules.stripCount(root.target.title) : "") });
+            root.set({ title: checked ? "*" : root.titleBefore || (root.target ? Rules.suggestTitle(root.target.title) : "") });
         }
     }
 

@@ -13,6 +13,21 @@ function stripCount(title) {
     return title.replace(COUNT_BEFORE, "").replace(COUNT_AFTER, "");
 }
 
+// The title a new rule starts with. Counts are dropped, and names that differ
+// each time become *: Rename "a.txt" -> Rename "*", a.mp4 - mpv -> * - mpv
+function suggestTitle(title) {
+    var plain = stripCount(title.replace(/[\r\n]+/g, " "));
+    var open = plain.replace(/"[^"]+"/g, '"*"').replace(/“[^”]+”/g, "“*”").replace(/«[^»]+»/g, "«*»")
+        .replace(/‘[^’]+’/g, "‘*’").replace(/(^|\s)'[^']+'(?=\s|$)/g, "$1'*'");
+    open = open.split(/( [-–—] )/).map(function (part) { return isFileName(part) ? "*" : part; }).join("");
+    // Never widen a rule to every window of the app.
+    return /[^*\s"'“”«»‘’–—-]/.test(open) ? open : plain;
+}
+
+function isFileName(text) {
+    return /[^.\s]\.[a-z][a-z0-9]{0,4}$/i.test(text) && !/^\S+\.(com|org|net|io|dev|app|tv|gg)$/i.test(text);
+}
+
 function escapeRegex(text) {
     return text.replace(/[\\^$.|?*+()\[\]{}]/g, "\\$&");
 }
@@ -56,7 +71,7 @@ function newId(rules) {
 // A first draft from a window as it is now. Nothing optional is ticked but
 // size and position, unless the window is pinned.
 function draftFor(win, rules) {
-    var title = stripCount(win.title.replace(/[\r\n]+/g, " "));
+    var title = suggestTitle(win.title);
     return {
         id: newId(rules), enabled: true, "class": win.class, title: title === "" ? "*" : title, ignoreCount: true,
         keepSize: true, w: win.w, h: win.h,

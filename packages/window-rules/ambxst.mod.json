@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "b1nku.window-rules",
   "name": "Window rules",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Click a floating window and save how it opens next time: size, position, workspace or pinned. Titles with changing counts are matched automatically. Rules are managed in their own Settings section. Hyprland with a Lua config only.",
   "license": "AGPL-3.0-only",
   "author": "b1nku",

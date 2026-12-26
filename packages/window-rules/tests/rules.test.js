@@ -16,6 +16,16 @@ for (const [title, ignoreCount, win, want] of cases)
   assert.equal(R.matches(rule({ title, ignoreCount }), "app", win), want, `${title} vs ${win}`);
 assert(!R.matches(rule({}), "other", "Messages"));
 assert.equal(R.stripCount("(3) Messages"), "Messages");
+for (const [title, want] of [
+  ['Rename "2026-12-26T21-55-30+01-00.mp4"', 'Rename "*"'], ["Rename “a b.txt”", "Rename “*”"], ["Delete 'x' now", "Delete '*' now"],
+  ["my film.mp4 - mpv", "* - mpv"], ["notes.md — Editor (2)", "* — Editor"], ["Messages (1)", "Messages"],
+  ["Bob's and Al's files", "Bob's and Al's files"], ["Release 1.2 - App", "Release 1.2 - App"],
+  ["mail.example.com - Browser", "mail.example.com - Browser"], ["a.txt", "a.txt"], ['"a"', '"a"'], ["", ""]
+]) {
+  assert.equal(R.suggestTitle(title), want);
+  if (title) assert(R.matches(rule({ title: want }), "app", title), title);
+}
+assert(R.matches(rule({ title: R.suggestTitle('Rename "a.txt"') }), "app", 'Rename "other file.png"'));
 assert.equal(rule({ title: "" }), null); assert.equal(rule({ w: "abc" }), null); assert.equal(rule({ id: 'x"' }), null);
 assert.equal(rule({ keepWorkspace: true, workspace: '2" evil' }), null);
 assert.equal(rule({ keepWorkspace: true, workspace: "2", pinned: true }).keepWorkspace, false, "pinned wins over workspace");

@@ -6,6 +6,8 @@ Turn on pin mode and move the pointer near a floating window: a blob swells out
 of the border and follows you around it. Click to pin or unpin. Pinned windows
 stay on every workspace. Esc, a right click, or a click elsewhere leaves.
 
+![Sliding the pin blob around a window, pinning it, and switching workspace](media/demo.gif)
+
 ## Keybind
 
 The mod adds a command; bind it in `hyprland.lua`:
