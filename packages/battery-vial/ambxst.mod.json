@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.battery-vial",
+  "name": "Battery vial",
+  "version": "0.1.0",
+  "description": "A lightning-shaped vial that fills with your battery level. Hold a key and move the pointer to the middle of the right screen edge: the edge swells out and the vial slides into view, tinted to your theme.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [],
+  "permissions": [
+    "Reads the battery level from Ambxst",
+    "Takes mouse input at the right screen edge while its key is held"
+  ],
+  "localization": {
+    "mode": "single",
+    "defaultLanguage": "en"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/BatteryVial.qml",
+      "target": "modules/batteryvial/BatteryVial.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/BatteryVialOverlay.qml",
+      "target": "modules/batteryvial/BatteryVialOverlay.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/BatteryVialState.qml",
+      "target": "modules/batteryvial/BatteryVialState.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/bulge.frag.qsb",
+      "target": "modules/batteryvial/bulge.frag.qsb"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/vial.frag.qsb",
+      "target": "modules/batteryvial/vial.frag.qsb"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/batteryvial/vial.webp",
+      "target": "modules/batteryvial/vial.webp"
+    },
+    {
+      "type": "patch",
+      "source": "patches/battery-vial.patch"
+    }
+  ]
+}

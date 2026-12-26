@@ -1,0 +1,43 @@
+diff --git a/modules/services/GlobalShortcuts.qml b/modules/services/GlobalShortcuts.qml
+index 894ec7b9fc0bbb32c760b64c9417e97c0cfbc471..a8784aa90ee321050848350b5169aa3486cf3491 100644
+--- a/modules/services/GlobalShortcuts.qml
++++ b/modules/services/GlobalShortcuts.qml
+@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import qs.modules.globals
++import qs.modules.batteryvial
+ import qs.modules.services
+ import qs.config
+ 
+@@ -64,6 +65,8 @@ QtObject {
+                 break;
+             case "powermenu": toggleSimpleModule("powermenu"); break;
+             case "tools": toggleSimpleModule("tools"); break;
++            case "battery-vial": BatteryVialState.press(); break;
++            case "battery-vial-release": BatteryVialState.release(); break;
+             case "config": toggleSettings(); break;
+             case "screenshot": Screenshot.initialize(); GlobalStates.screenshotToolVisible = true; break;
+             case "screenrecord":
+diff --git a/shell.qml b/shell.qml
+index 16826c1c4e72eb8f625deba463fb2fd0c8319ed5..174c23814d215b53a6b587bb6f8db44e60ba40c3 100644
+--- a/shell.qml
++++ b/shell.qml
+@@ -25,6 +25,7 @@ import qs.modules.globals
+ import qs.modules.shell
+ import qs.config
+ import qs.modules.shell.osd
++import qs.modules.batteryvial
+ import "modules/tools"
+ 
+ ShellRoot {
+@@ -191,6 +192,9 @@ ShellRoot {
+         }
+     }
+ 
++    // Battery vial at the right screen edge (ambxst run battery-vial)
++    BatteryVialOverlay {}
++
+     // Screenshot preview overlay
+     Variants {
+         model: Quickshell.screens
