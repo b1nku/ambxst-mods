@@ -68,6 +68,7 @@ Item {
                 item.kick();
         }
         pinRequested(activeAddress);
+        dismissed();   // one click, then out of the way
     }
 
     // Update rows in place, so a refresh never restarts a blob's motion.

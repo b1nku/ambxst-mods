@@ -26,6 +26,10 @@ PanelWindow {
     WlrLayershell.namespace: "ambxst:pinblob"
     WlrLayershell.keyboardFocus: active ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
+    // Let clicks through at once while the blob sinks back into the border.
+    mask: active ? null : nothing
+    Region { id: nothing }
+
     PinBlobCanvas {
         id: canvas
         width: panel.area.w

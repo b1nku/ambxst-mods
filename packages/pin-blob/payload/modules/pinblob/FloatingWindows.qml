@@ -71,7 +71,9 @@ Item {
         onExited: code => {
             if (code !== 0)
                 console.warn("pin-blob: hyprctl could not change the pin");
-            poll.restart();
+            // Pinning also closes pin mode; do not start polling again then.
+            if (root.active)
+                poll.restart();
         }
     }
 

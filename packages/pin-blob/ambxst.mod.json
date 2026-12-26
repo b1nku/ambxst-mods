@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "b1nku.pin-blob",
   "name": "Pin blob",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pin floating windows from their border. Run pin mode, move the pointer near a floating window and a blob swells out of its edge and follows you around the outline. Click to pin or unpin. Hyprland only.",
   "license": "AGPL-3.0-only",
   "author": "b1nku",

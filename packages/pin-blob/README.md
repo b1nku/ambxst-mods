@@ -3,8 +3,9 @@
 Pin floating windows in Hyprland from their border, for the Ambxst shell.
 
 Turn on pin mode and move the pointer near a floating window: a blob swells out
-of the border and follows you around it. Click to pin or unpin. Pinned windows
-stay on every workspace. Esc, a right click, or a click elsewhere leaves.
+of the border and follows you around it. Click to pin or unpin; that also turns
+pin mode off. Pinned windows stay on every workspace. Esc, a right click, or a
+click elsewhere leaves without changing anything.
 
 ![Sliding the pin blob around a window, pinning it, and switching workspace](media/demo.gif)
 
