@@ -7,6 +7,8 @@ Pick a window and a card shows its current size, position, workspace and pinned
 state. Tick what to keep. Rules apply the next time the window opens, and are
 listed under **Settings > Window rules**.
 
+![Shrinking a rename dialog, saving a rule for it, and opening it again at the saved size and position](media/demo.gif)
+
 - Titles match exactly, apart from counts such as `Messages (1)`. File names and
   quoted names become `*` for you, so `Rename "a.txt"` is saved as `Rename "*"`.
   Use `*` for any other part that changes, such as `* - Editor`.
@@ -14,6 +16,8 @@ listed under **Settings > Window rules**.
 - Apps that set their title late are handled for 5 seconds after opening; such
   a window may jump into place.
 - Saved workspaces open quietly, without switching to them.
+
+![The Window rules section in Settings, with four saved rules](media/settings.png)
 
 ## Setup
 
