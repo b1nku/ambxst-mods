@@ -38,7 +38,7 @@ ambxst mods install https://github.com/b1nku/ambxst-mods/tree/main/packages/oled
 ambxst mods enable b1nku.oled-pixel-shift
 ```
 
-Then restart Ambxst. Or use **Settings → Mods**.
+Then restart Ambxst. Or use **Settings > Mods**.
 
 ## Limitations
 

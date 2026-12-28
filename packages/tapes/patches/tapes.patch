@@ -1,0 +1,54 @@
+diff --git a/modules/widgets/dashboard/Dashboard.qml b/modules/widgets/dashboard/Dashboard.qml
+index 6b60935c18ad75d01130c44d8155a951bd34ab79..c0cabcdf65055ec1f57b30b9d918d4318270a271 100644
+--- a/modules/widgets/dashboard/Dashboard.qml
++++ b/modules/widgets/dashboard/Dashboard.qml
+@@ -11,6 +11,7 @@ import qs.modules.widgets.dashboard.widgets
+ import qs.modules.widgets.dashboard.controls
+ import qs.modules.widgets.dashboard.wallpapers
+ import qs.modules.widgets.dashboard.metrics
++import qs.modules.tapes
+ import qs.config
+ 
+ NotchAnimationBehavior {
+@@ -23,7 +24,7 @@ NotchAnimationBehavior {
+         property int currentTab: GlobalStates.dashboardCurrentTab
+     }
+ 
+-    readonly property var tabModel: [Icons.widgets, Icons.wallpapers, Icons.heartbeat]
++    readonly property var tabModel: [Icons.widgets, Icons.wallpapers, Icons.heartbeat, "\ued2e"]
+     readonly property int tabCount: tabModel.length
+     readonly property int tabSpacing: 8
+ 
+@@ -200,7 +201,7 @@ NotchAnimationBehavior {
+ 
+                 // Calcular posición Y para un índice dado
+                 function getYForIndex(idx) {
+-                    if (idx <= 2) {
++                    if (idx <= 3) {
+                         return idx * (width + root.tabSpacing);
+                     } else {
+                         // Controls button at the bottom
+@@ -461,6 +462,13 @@ NotchAnimationBehavior {
+                     sourceComponent: metricsComponent
+                     z: visible ? 1 : 0
+                 }
++
++                // Tab 3: Tapes
++                TabLoader {
++                    property int index: 3
++                    sourceComponent: tapesComponent
++                    z: visible ? 1 : 0
++                }
+                 
+                 // Helper to access current item for focus
+                 property var currentItem: {
+@@ -593,4 +601,9 @@ NotchAnimationBehavior {
+         id: wallpapersComponent
+         WallpapersTab {}
+     }
++
++    Component {
++        id: tapesComponent
++        TapesTab {}
++    }
+ }

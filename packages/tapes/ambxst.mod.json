@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Axenide/Ambxst/dev/docs/mods/manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "b1nku.tapes",
+  "name": "Tapes",
+  "version": "0.2.0",
+  "description": "A cassette deck in the dashboard. Pick a tape from the drawer and it drops into the deck, reels turning, in your theme's colours. Needs the Tapes player.",
+  "license": "AGPL-3.0-only",
+  "author": "b1nku",
+  "compatibility": {
+    "api": 1,
+    "ambxst": ">=1.4.0 <2.0.0",
+    "testedBaseCommits": [
+      "bbef2ed289b60f5730f3c3e04d6c72a610efae69"
+    ]
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "commands": [
+    "tapes"
+  ],
+  "permissions": [
+    "Starts the Tapes player in the background when its tab is opened",
+    "Talks to the player through a private socket in the user's runtime folder"
+  ],
+  "localization": {
+    "mode": "single",
+    "defaultLanguage": "en"
+  },
+  "operations": [
+    {
+      "type": "overlay",
+      "source": "payload/modules/tapes/TapesTab.qml",
+      "target": "modules/tapes/TapesTab.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/tapes/TapesCassette.qml",
+      "target": "modules/tapes/TapesCassette.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/tapes/TapesDrawer.qml",
+      "target": "modules/tapes/TapesDrawer.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/tapes/TapesState.qml",
+      "target": "modules/tapes/TapesState.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/tapes/tape.js",
+      "target": "modules/tapes/tape.js"
+    },
+    {
+      "type": "patch",
+      "source": "patches/tapes.patch"
+    }
+  ]
+}
