@@ -12,7 +12,7 @@ index 20a100e63d84999f82b14cccd157c25d78063a4a..adb66ef904f6eff636f037231c15897e
      if (!entry) return "";
      if (entry.id === "legacy.dispatcher") {
 diff --git a/modules/widgets/dashboard/controls/BindsPanel.qml b/modules/widgets/dashboard/controls/BindsPanel.qml
-index a53e35821d9f8480b82a6a17011a963e624fedc1..51ce6a2afc90f97801b4271e86bc1496fbf7cdcd 100644
+index a53e35821d9f8480b82a6a17011a963e624fedc1..b7640ca24efa8fb780e5fd80d0751b5c4f66eb9d 100644
 --- a/modules/widgets/dashboard/controls/BindsPanel.qml
 +++ b/modules/widgets/dashboard/controls/BindsPanel.qml
 @@ -7,8 +7,10 @@ import Quickshell.Io
@@ -26,30 +26,67 @@ index a53e35821d9f8480b82a6a17011a963e624fedc1..51ce6a2afc90f97801b4271e86bc1496
  
  Item {
      id: root
-@@ -285,6 +287,8 @@ Item {
+@@ -285,6 +287,10 @@ Item {
              }
          }
  
-+        root.editActions = root.editActions.map(ReleaseBinds.toEditor);
++        // Ambxst's own shortcuts hold a single action, so there is no room for a release.
++        if (!isAmbxst)
++            root.editActions = ReleaseBinds.toEditor(root.editActions);
 +
          // Reset pager positions
          root.currentKeyPage = 0;
          root.currentActionPage = 0;
-@@ -328,6 +332,7 @@ Item {
-     }
+@@ -361,7 +367,7 @@ Item {
+             const newBind = {
+                 "name": root.editName,
+                 "keys": root.editKeys,
+-                "actions": root.editActions,
++                "actions": ReleaseBinds.toStored(root.editActions),
+                 "enabled": true
+             };
+             newBinds.push(newBind);
+@@ -376,7 +382,7 @@ Item {
+                         let updatedBind = {
+                             "name": root.editName,
+                             "keys": root.editKeys,
+-                            "actions": root.editActions,
++                            "actions": ReleaseBinds.toStored(root.editActions),
+                             "enabled": customBinds[i].enabled !== false
+                         };
+                         newBinds.push(updatedBind);
+@@ -679,6 +685,8 @@ Item {
+         boundsBehavior: Flickable.StopAtBounds
+         interactive: !root.editMode
  
-     function saveEdit() {
-+        root.editActions = root.editActions.map(ReleaseBinds.toStored);
-         if (root.isEditingAmbxst) {
-             // Save ambxst bind (still uses old format internally)
-             const path = root.editingBind.path.split(".");
-@@ -1687,6 +1692,12 @@ Item {
++        ScrollBar.vertical: BindsScrollBar {}
++
+         // Horizontal slide + fade animation
+         opacity: root.editMode ? 0 : 1
+         transform: Translate {
+@@ -858,6 +866,8 @@ Item {
+             clip: true
+             boundsBehavior: Flickable.StopAtBounds
+ 
++            ScrollBar.vertical: BindsScrollBar {}
++
+             ColumnLayout {
+                 id: editContent
+                 width: editFlickable.width
+@@ -1687,6 +1697,19 @@ Item {
                                  }
                              }
  
-+                            ReleaseToggle {
-+                                visible: root.editActionId === "command.run"
++                            ReleaseField {
++                                visible: root.editActionId === "command.run" && !root.isEditingAmbxst
++                                command: root.editActionArgs.release || ""
 +                                checked: root.editActionArgs.onRelease === true
++                                onEdited: command => {
++                                    // Typing the first command switches it on.
++                                    if (root.editActionArgs.onRelease === undefined)
++                                        root.updateCurrentActionArg("onRelease", true);
++                                    root.updateCurrentActionArg("release", command);
++                                }
 +                                onToggled: checked => root.updateCurrentActionArg("onRelease", checked)
 +                            }
 +

@@ -3,8 +3,8 @@
   "manifestVersion": 1,
   "id": "b1nku.release-binds",
   "name": "Release shortcuts",
-  "version": "0.1.0",
-  "description": "Adds a \"Run when the key is released\" option to Run Command in Ambxst's shortcut settings. Together with a normal press action, this lets a shortcut do something only while a key is held.",
+  "version": "0.2.0",
+  "description": "Adds a \"Play on release\" command under Run Command in Ambxst's shortcut settings, with a switch, so a shortcut can do something only while a key is held. Also adds a scroll bar to the shortcut list and editor.",
   "license": "AGPL-3.0-only",
   "author": "b1nku",
   "compatibility": {
@@ -27,8 +27,13 @@
   "operations": [
     {
       "type": "overlay",
-      "source": "payload/modules/releasebinds/ReleaseToggle.qml",
-      "target": "modules/releasebinds/ReleaseToggle.qml"
+      "source": "payload/modules/releasebinds/ReleaseField.qml",
+      "target": "modules/releasebinds/ReleaseField.qml"
+    },
+    {
+      "type": "overlay",
+      "source": "payload/modules/releasebinds/BindsScrollBar.qml",
+      "target": "modules/releasebinds/BindsScrollBar.qml"
     },
     {
       "type": "overlay",
