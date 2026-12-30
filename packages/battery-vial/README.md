@@ -7,6 +7,8 @@ Hold a key and move the pointer to the middle of the right screen edge: the edge
 swells out and the vial slides into view. Let go and it sinks back. The liquid
 takes your theme's main colour, or the error colour when the battery is low.
 
+![The screen edge swelling out, the vial sliding into view, and sinking back](media/demo.gif)
+
 ## Keybind
 
 Bind one key to `ambxst run battery-vial`, either in Ambxst's shortcut settings
